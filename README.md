@@ -129,4 +129,19 @@ Tests run against an in-memory MongoDB instance (`mongodb-memory-server`), so th
 
 ## AI Development Experience
 
-*(Write your own reflection here.)*
+I used an AI coding assistant throughout this project in structured phases—planning the architecture and data models, building the backend and frontend, writing automated tests, configuring MongoDB Atlas, pushing to GitHub, and deploying to Vercel.
+
+**What helped the most:**
+- Breaking the work into clear phases made it easy to understand how the MERN layers (`config`, `models`, `routes`, `controllers`, `services`, `middleware`) fit together.
+- MongoDB concepts (collections, documents, schemas, `ObjectId`, and user-scoped queries) were explained in plain terms as each file was written.
+- Setting up automated tests with Jest, Supertest, and `mongodb-memory-server` caught issues quickly without touching the live Atlas database.
+
+**Real issues we ran into and fixed:**
+- **Missing Node.js/npm**: Installed Node.js LTS via `winget`, refreshed `PATH`, and verified versions before installing dependencies.
+- **Jest hook timeout**: `tests/notices.test.js` initially hit Jest's default 5-second `beforeAll` timeout while `mongodb-memory-server` started up; increasing the hook timeout to 30 seconds fixed it, and all 13/13 tests passed.
+- **MongoDB Atlas auth error**: The first connection failed with `bad auth : authentication failed` because the `<` and `>` angle brackets were still around the password in `server/.env`. Removing them fixed the connection immediately.
+- **Nested Git repository**: `C:\Users\hp` already had a parent `.git` repo for a different project, so we initialized a separate repository inside the project folder before pushing to GitHub.
+- **Vercel serverless setup**: Added MongoDB connection caching across serverless invocations, CORS configuration via `CLIENT_URL`, and a SPA rewrite in `client/vercel.json` so refreshing React routes does not return a 404.
+
+**Takeaway:**
+Working with an AI assistant sped up scaffolding and troubleshooting, while still requiring me to verify every step—setting up Atlas and Vercel secrets safely in the dashboards, checking real test output, and testing the live deployed app in the browser.
