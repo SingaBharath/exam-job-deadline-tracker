@@ -2,6 +2,13 @@
 
 Students often miss application deadlines because exam and job notices are scattered across websites, PDFs, and messaging apps. This MERN stack web application lets students save notices and track upcoming deadlines in one place.
 
+## Live Links
+
+- **Frontend**: https://exam-job-deadline-tracker.vercel.app
+- **Backend API**: https://exam-job-deadline-tracker-api.vercel.app/api
+- **Health Check**: https://exam-job-deadline-tracker-api.vercel.app/api/health
+- **GitHub Repository**: https://github.com/SingaBharath/exam-job-deadline-tracker
+
 ## Features
 
 1. **Authentication**: Register, log in, and log out using JWT and bcrypt.
