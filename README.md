@@ -5,7 +5,7 @@ Students often miss application deadlines because exam and job notices are scatt
 ## Live Links
 
 - **Frontend**: https://exam-job-deadline-tracker.vercel.app
-- **Backend API**: https://exam-job-deadline-tracker-api.vercel.app/api
+- **Backend API Base URL**: `https://exam-job-deadline-tracker-api.vercel.app/api` *(serves `/api/auth/*` and `/api/notices/*`)*
 - **Health Check**: https://exam-job-deadline-tracker-api.vercel.app/api/health
 - **GitHub Repository**: https://github.com/SingaBharath/exam-job-deadline-tracker
 
